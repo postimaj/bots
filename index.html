@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>🎉 ZelihaBot v1.0 – Doğum Günü Kutlaması</title>
+  <style>
+    body {
+      background: #1e1e1e;
+      color: #f8f8f2;
+      font-family: monospace;
+      padding: 30px;
+    }
+    input, button {
+      background: #282a36;
+      border: 1px solid #44475a;
+      color: #f8f8f2;
+      padding: 10px;
+      font-family: monospace;
+    }
+    #chat {
+      border: 1px solid #44475a;
+      padding: 20px;
+      height: 300px;
+      overflow-y: scroll;
+      margin-bottom: 10px;
+    }
+    .bot {
+      color: #8be9fd;
+    }
+    .user {
+      color: #50fa7b;
+    }
+  </style>
+</head>
+<body>
+  <h2>🤖 ZelihaBot v1.0</h2>
+  <p><span style="color:#aaff66;">Sadece <code>Hi</code>, <code>pasta</code>, <code>espri</code>, <code>iyi ki doğdun</code> veya <code>exit</code> yazabilirsin</span>, Zeliha 🌸</p>
+  <div id="chat"></div>
+  <input type="text" id="input" placeholder="Bir komut yaz…">
+  <button onclick="talk()">Gönder</button>
+
+  <script>
+    const chat = document.getElementById('chat');
+
+    function appendMessage(sender, message) {
+      const msg = document.createElement('div');
+      msg.className = sender;
+      msg.innerText = (sender === 'bot' ? 'ZelihaBot: ' : 'Sen: ') + message;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function talk() {
+      const input = document.getElementById('input');
+      const text = input.value.trim().toLowerCase();
+      appendMessage('user', text);
+      input.value = '';
+
+      let response = "";
+      switch (text) {
+        case 'hi':
+          response = "Merhaba Zeliha 👩🏽‍💻 !! Bug'sız bir şekilde doğum gününe hazır mısın?";
+          break;
+        case 'pasta':
+          response = "🎂🎂🎂 Bu Furkan’dan! Üç katlı yazılımcı pastası – kodlu kremalı!";
+          break;
+        case 'espri':
+          response = "Neden yazılımcılar güneşi sevmez? Çünkü çok fazla ‘cache’ var 😎";
+          break;
+        case 'iyi ki doğdun':
+          response = "İyi ki doğdun Zeliha! Debug’ların az, başarıların bol olsun! 🎉 - Furkan";
+          break;
+        case 'exit':
+          response = "ZelihaBot kapanıyor... ama doğum günü enerjisi sonsuza dek sürecek ✨";
+          break;
+        default:
+          response = "404 komut bulunamadı. Şunları deneyebilirsin: hi, pasta, espri, iyi ki doğdun, exit";
+      }
+
+      setTimeout(() => appendMessage('bot', response), 500);
+    }
+  </script>
+</body>
+</html>
